@@ -19,8 +19,6 @@ classifiers = [
 ]
 dependencies = [
     "supabase>=2.0.0",
-    "postgrest>=0.10.0",
-    "gotrue>=2.0.0",
 ]
 
 [tool.setuptools.packages.find]
