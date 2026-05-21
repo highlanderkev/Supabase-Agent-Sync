@@ -3,7 +3,7 @@ import * as path from 'path';
 import { AgentSyncManager } from '@supabase-agent-sync/sdk';
 
 // Load environmental variables from .env
-dotenv.config({ path: path.resolve(process.cwd(), '../.env') });
+dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
