@@ -74,30 +74,41 @@ SUPABASE_KEY=your-supabase-service-role-key-or-anon-key
 
 ---
 
-## SDK Usage Guides
+## SDK Usage & Installation Guides
 
 ### Python Client SDK
 
-Install dependencies:
-```bash
-pip install -r libs/python/requirements.txt
-```
+#### Installation
+You can pull the Python SDK into any existing project using standard package installation methods:
 
-Example usage inside an agent loop:
+* **Local Development Link**:
+  ```bash
+  pip install -e libs/python
+  ```
+* **Directly from Git/GitHub**:
+  ```bash
+  pip install git+https://github.com/YOUR_USERNAME/Supabase-Agent-Sync.git#subdirectory=libs/python
+  ```
+* **From a Private/Public PyPI Registry** (once published):
+  ```bash
+  pip install supabase-agent-sync
+  ```
+
+#### Example Usage
 ```python
-from agent_sync import AgentSyncManager
+from supabase_agent_sync import AgentSyncManager
 
-# Initialize the manager (automatically loads from environment)
+# Initialize the manager (automatically loads SUPABASE_URL and SUPABASE_KEY from environment)
 sync = AgentSyncManager()
 
 # 1. Start execution run
 run_id = sync.start_run(agent_id="YOUR_AGENT_UUID")
 
 # 2. Log step events (thought / action)
-sync.log_step(run_id, type="thought", content="I should check available servers.")
-sync.log_step(run_id, type="tool_call", content="Executing list_servers()", metadata={"tool": "list_servers"})
+sync.log_step(run_id, step_type="thought", content="I should check available servers.")
+sync.log_step(run_id, step_type="tool_call", content="Executing list_servers()", metadata={"tool": "list_servers"})
 
-# 3. Manage state memory
+# 3. Manage state memory (key-value variables)
 sync.set_memory(agent_id="YOUR_AGENT_UUID", key="active_server", value="us-east-1", run_id=run_id)
 
 # 4. Finalize run
@@ -106,6 +117,13 @@ sync.complete_run(run_id, status="completed")
 
 To run the Python simulation demo:
 ```bash
+# Set up virtual environment and install the SDK
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e libs/python
+pip install python-dotenv
+
+# Run the demo
 SUPABASE_URL="your_url" SUPABASE_KEY="your_key" python examples/python_demo.py
 ```
 
@@ -113,14 +131,27 @@ SUPABASE_URL="your_url" SUPABASE_KEY="your_key" python examples/python_demo.py
 
 ### TypeScript / Node.js SDK
 
-Install dependencies:
-```bash
-cd libs/typescript
-npm install
-npm run build
-```
+#### Installation
+You can pull the TypeScript SDK into existing JS/TS projects using npm/yarn/pnpm:
 
-Example usage inside an agent loop:
+* **Local Dependency**:
+  In your project's `package.json`, add:
+  ```json
+  "dependencies": {
+    "@supabase-agent-sync/sdk": "file:relative/path/to/libs/typescript"
+  }
+  ```
+* **Directly from Git/GitHub**:
+  npm will automatically compile the TypeScript files on installation via the `prepare` script:
+  ```bash
+  npm install git+https://github.com/YOUR_USERNAME/Supabase-Agent-Sync.git#subdirectory=libs/typescript
+  ```
+* **From npm Registry** (once published):
+  ```bash
+  npm install @supabase-agent-sync/sdk
+  ```
+
+#### Example Usage
 ```typescript
 import { AgentSyncManager } from '@supabase-agent-sync/sdk';
 
@@ -150,8 +181,11 @@ await sync.completeRun({ runId, status: 'completed' });
 
 To run the TypeScript simulation demo:
 ```bash
-cd examples
-npm install
+# Build the SDK and install dependencies in the examples project
+cd libs/typescript && npm run build
+cd ../../examples && npm install
+
+# Run the demo
 SUPABASE_URL="your_url" SUPABASE_KEY="your_key" npm run demo:ts
 ```
 

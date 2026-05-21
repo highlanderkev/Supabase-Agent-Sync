@@ -1,0 +1,9 @@
+README.md
+pyproject.toml
+src/supabase_agent_sync/__init__.py
+src/supabase_agent_sync/manager.py
+src/supabase_agent_sync.egg-info/PKG-INFO
+src/supabase_agent_sync.egg-info/SOURCES.txt
+src/supabase_agent_sync.egg-info/dependency_links.txt
+src/supabase_agent_sync.egg-info/requires.txt
+src/supabase_agent_sync.egg-info/top_level.txt

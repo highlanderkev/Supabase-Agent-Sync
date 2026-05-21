@@ -6,6 +6,7 @@
     "demo:ts": "ts-node typescript-demo.ts"
   },
   "dependencies": {
+    "@supabase-agent-sync/sdk": "file:../libs/typescript",
     "@supabase/supabase-js": "^2.43.0",
     "dotenv": "^16.4.5",
     "uuid": "^9.0.1"
