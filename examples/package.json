@@ -1,0 +1,19 @@
+{
+  "name": "@supabase-agent-sync/examples",
+  "version": "1.0.0",
+  "description": "Examples for using Supabase Agent Sync in Python and TypeScript.",
+  "scripts": {
+    "demo:ts": "ts-node typescript-demo.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.43.0",
+    "dotenv": "^16.4.5",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.24",
+    "@types/uuid": "^9.0.8",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}

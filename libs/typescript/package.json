@@ -1,0 +1,19 @@
+{
+  "name": "@supabase-agent-sync/sdk",
+  "version": "1.0.0",
+  "description": "TypeScript SDK for syncing AI Agent runs, steps, and state to Supabase.",
+  "main": "dist/agentSync.js",
+  "types": "dist/agentSync.d.ts",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.43.0",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.24",
+    "@types/uuid": "^9.0.8",
+    "typescript": "^5.3.3"
+  }
+}
