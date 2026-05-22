@@ -1,6 +1,6 @@
 import * as dotenv from 'dotenv';
 import * as path from 'path';
-import { AgentSyncManager } from '../libs/typescript/agentSync';
+import { AgentSyncManager } from '@supabase-agent-sync/sdk';
 
 // Load environmental variables from .env
 dotenv.config({ path: path.resolve(__dirname, '../.env') });

@@ -3,9 +3,7 @@ import sys
 import time
 from dotenv import load_dotenv
 
-# Add libs/python to path so we can import agent_sync
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../libs/python")))
-from agent_sync import AgentSyncManager
+from supabase_agent_sync import AgentSyncManager
 
 # Load .env file if it exists
 load_dotenv()

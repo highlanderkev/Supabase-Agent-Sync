@@ -4,8 +4,12 @@
   "description": "TypeScript SDK for syncing AI Agent runs, steps, and state to Supabase.",
   "main": "dist/agentSync.js",
   "types": "dist/agentSync.d.ts",
+  "files": [
+    "dist"
+  ],
   "scripts": {
-    "build": "tsc"
+    "build": "tsc",
+    "prepare": "npm run build"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.43.0",
